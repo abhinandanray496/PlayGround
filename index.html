@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101619" />
+  <title>ELYSIUM: LAST PLAYER — First Playable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game" aria-label="ELYSIUM: LAST PLAYER game">
+    <canvas id="world"></canvas>
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+
+    <section id="title-screen" class="screen visible">
+      <div class="title-kicker"><span class="kicker-line"></span> AN ORIGINAL SCI-FI ADVENTURE <span class="kicker-line"></span></div>
+      <div class="title-mark">E<span>L</span>YSIUM</div>
+      <div class="title-sub">LAST PLAYER</div>
+      <p class="tagline">“The universe has rules.<br><em>He is the reason they break.</em>”</p>
+      <button id="start-button" class="primary-button">BEGIN CHAPTER <span>↗</span></button>
+      <div class="title-foot"><span>CHAPTER 01</span><span>THE ORDINARY DAY</span><span>UNIVERSITY DISTRICT · 09:17 AM</span></div>
+      <div class="title-orbit"></div>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="topbar">
+        <div class="brand"><b>ELYSIUM</b><span> / LAST PLAYER</span></div>
+        <div class="chapter-label"><span class="live-dot"></span><span id="chapter-label">CHAPTER 01 · UNIVERSITY</span></div>
+        <button id="sound-button" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+      </div>
+      <div class="mission-card">
+        <div class="mission-index" id="mission-index">01</div>
+        <div><div class="eyebrow" id="mission-eyebrow">MISSION 1 · AN ORDINARY DAY</div><div id="objective">Explore the university grounds</div><div class="objective-sub" id="objective-sub">Get your bearings. See what campus has to offer.</div></div>
+      </div>
+      <div class="location-label"><span class="location-cross">✳</span><div><b id="location-name">NORTH QUAD</b><small>ELYSON UNIVERSITY · EST. 1892</small></div></div>
+      <div id="interact-prompt" class="interact-prompt hidden"><span class="keycap">E</span><span id="prompt-label">INTERACT</span></div>
+      <div id="dialogue" class="dialogue hidden">
+        <div class="speaker-row"><div id="speaker-avatar" class="speaker-avatar">R</div><div><div id="speaker-name">RAY LORDSTONE</div><small id="speaker-role">STUDENT · UNDERGRAD</small></div><div class="dialogue-count" id="dialogue-count">01 / 03</div></div>
+        <p id="dialogue-text"></p><div class="dialogue-next">E / CLICK TO CONTINUE <span>↗</span></div>
+      </div>
+      <div class="controls-hint"><span>W A S D</span> MOVE <i></i><span>MOUSE</span> LOOK <i></i><span>E</span> INTERACT</div>
+      <div id="toast" class="toast"></div>
+      <div id="cinematic-caption" class="cinematic-caption hidden"><span id="caption-speaker">RAY</span><p id="caption-text"></p></div>
+      <div id="chapter-end" class="screen hidden">
+        <div class="end-kicker">ELYSIUM UNIVERSITY · 09:43 AM</div>
+        <div class="end-rule"></div><h1>THE FIRST<br><em>JOURNEY</em></h1>
+        <p>Somewhere beyond the impossible, something is waiting.</p>
+        <div class="end-stats"><span>CHAPTER 01</span><span>REALITY SYNC: <b>UNSTABLE</b></span></div>
+        <button id="replay-button" class="primary-button">PLAY AGAIN <span>↗</span></button>
+      </div>
+      <div id="touch-controls" class="touch-controls hidden"><div id="joystick" class="joystick"><div class="joy-knob"></div></div><button id="touch-interact" class="touch-action">E</button></div>
+    </section>
+    <div id="loading" class="loading"><span class="loading-mark">E</span><span>INITIALIZING REALITY SYNC</span><i></i></div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
